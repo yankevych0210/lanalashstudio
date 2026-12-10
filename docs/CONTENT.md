@@ -40,7 +40,15 @@ To add a short description under the name, put it in `<small>` inside the name:
 
 ### Refills (Walnut Creek)
 
-Walnut Creek refills have three time windows, each in its own block: `class="refill" data-d="7"`, `data-d="14"` and `data-d="21"`. The buttons above them (`id="refillTabs"`) switch between the blocks.
+Walnut Creek refills have two time windows, each in its own block: `class="refill" data-d="7"` and `data-d="18"`. The buttons above them (`id="refillTabs"`) switch between the blocks; each button's `data-d` must match its block's `data-d`.
+
+Current terms (from Lana's price list, December 2026): up to 7 days needs at least 70% of extensions remaining; up to 18 days needs at least 40%. After 18 days a new full set is required, and refills of another artist's work may need extra time or a full set.
+
+**Also update:** the refill FAQ answer ("How often should I book a refill?") and the booking service in **Square Appointments**, which is managed separately from the site.
+
+### Refills (San Francisco)
+
+San Francisco refills are grouped as "Up to 1 week" and "Up to 2 weeks" (`class="rgroup"` blocks inside `data-studio="sf"`).
 
 ---
 
@@ -137,18 +145,33 @@ The numbered buttons under the slider (`id="baTabs"`) need one button per entry,
 
 Search for `id="qrail"`.
 
-- The first four `<blockquote class="q">` are always visible.
-- Reviews with `class="q more-q"` stay hidden until the visitor taps **Show all**.
+- The first four `<blockquote class="q">` are always visible. Newest reviews go first.
+- Reviews with `class="q more-q"` stay hidden until the visitor taps **Show all**. When adding new reviews on top, add `more-q` to the ones they push out of the first four.
 
-If the total number of reviews changes, update the text "Show all 8 reviews" in **two** places: the button (`id="showAll"`) and the same text in the `<script>`.
+If the total number of reviews changes, update the text "Show all 15 reviews" in **two** places: the button (`id="showAll"`) and the same text in the `<script>`.
+
+Each review is a short verbatim excerpt (one to three sentences) of the client's own words. Conventions:
+
+| Field | Rule |
+|---|---|
+| Name | First name and last initial (`Erica H.`). If the reviewer only has a nickname, use it, or a neutral label such as `Lash lift client`. |
+| Source (`class="src"`) | `Google review` only for reviews on the Google Business Profile; otherwise `5★ review`. Instagram messages use the `qtag` label instead of stars. |
+
+Do not add review stars or `aggregateRating` to the JSON-LD: Google ignores self-hosted reviews for a business's own page and may treat them as spam.
 
 ---
 
 ## Adding a new image
 
-1. Export it as JPEG, about 800–1200 px on the long side, with a file size under about 200 KB.
-2. Save it as `images/photo-NN.jpg`, using the next free number.
-3. Get its exact pixel size for the `width` and `height` attributes. On a Mac: `sips -g pixelWidth -g pixelHeight images/photo-NN.jpg`
+1. Export it as JPEG with a file size under about 200 KB. Sizes used on the site:
+   - Gallery tiles: 860 px wide
+   - Wide collages (several before/after panels in one picture): 1200 px wide
+   - Before/after slider pairs: 17:20 aspect ratio (for example 765 × 901). Crop each half of a side-by-side photo separately, with the same framing, and cut off any "Before"/"After" text baked into the photo: the slider adds its own labels.
+2. **Remove metadata (EXIF).** Phone photos can carry the GPS location where they were taken. Re-saving through an image editor that drops metadata, or Pillow (`Image.new` + `paste` + `save`), removes it.
+3. Save it as `images/photo-NN.jpg`, using the next free number (the last one used is `photo-34.jpg`).
+4. Get its exact pixel size for the `width` and `height` attributes. On a Mac: `sips -g pixelWidth -g pixelHeight images/photo-NN.jpg`
+
+Clients' photos and reviews come from Svetlana (she sends them via Telegram/WhatsApp, together with the service shown in each photo). Use her service name for the caption; if she didn't name it, use the general one (`Lash extensions`) rather than guessing the style.
 
 ---
 

@@ -31,7 +31,8 @@ A single-page static site with no build step and no dependencies. Everything —
 ├── sitemap.xml
 ├── vercel.json           # clean URLs, security headers, image caching
 └── docs/
-    └── CONTENT.md        # how to update prices, hours, photos and links
+    ├── CONTENT.md        # how to update prices, hours, photos and links
+    └── HISTORY.md        # who requests changes, outside services, change log
 ```
 
 ## Running locally
@@ -61,7 +62,7 @@ The domain `lanalashstudio.com` (and `www`) is attached under **Settings → Dom
 
 ## Updating content
 
-Prices, working hours, contacts, booking links, photos and reviews are all edited directly in `index.html`. See **[docs/CONTENT.md](docs/CONTENT.md)** for where each piece lives and what else needs updating alongside it.
+Prices, working hours, contacts, booking links, photos and reviews are all edited directly in `index.html`. See **[docs/CONTENT.md](docs/CONTENT.md)** for where each piece lives and what else needs updating alongside it, and **[docs/HISTORY.md](docs/HISTORY.md)** for past changes and the outside services (Square, Google Business Profile) that may need the same update.
 
 After a content change, check it at both phone width and desktop width before pushing to `main`.
 

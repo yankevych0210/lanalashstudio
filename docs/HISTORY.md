@@ -1,0 +1,61 @@
+# Project history and context
+
+Background that the code doesn't show: who asks for changes, which outside services the site depends on, and what changed and why. Add an entry to the change log for every content update.
+
+---
+
+## People and channels
+
+- **Lana (Svetlana)**: the lash artist and owner of Lana Lash Studio. She sends content changes (prices, photos, reviews, hours) by Telegram or WhatsApp, in Russian. Price changes usually arrive as an image of her printed price list.
+- **Developer**: maintains this repository and deploys the site.
+
+Before starting a change, collect everything she sent: the price list image, which photo shows which service (she labels them in the messages, for example "ламинация бровей" = brow lamination, "наращивание" = lash extensions, "ламинация ресниц" = lash lift), and the review screenshots.
+
+---
+
+## Outside services
+
+The site is static, but several facts on it are also stored in outside services. When the matching content changes on the site, check whether the service needs the same change.
+
+| Service | What lives there | Who updates it |
+|---|---|---|
+| **Vercel** | Hosting. A push to `main` deploys to production; other branches get preview URLs. Web Analytics and Speed Insights are on. | Automatic on push |
+| **Square Appointments** | Online booking, one booking page per studio, with its own list of services, prices and durations. **Not synced with the site.** | Changed by hand in the Square dashboard |
+| **Google Business Profile** | Listing "Lana Lash Studio", where the Google reviews come from. The "Leave a Google review" button links to it (`g.page/r/CfRpnafaCUF1EBM/review`). The JSON-LD `name` matches the profile name. | Owner |
+| **Google Search Console** | The site is verified and indexed; `sitemap.xml` is submitted there. | Developer |
+| **Instagram** `@lana_lash_studio_` | Linked from the contact card, the before/after block and the footer. | Owner |
+
+---
+
+## Change log
+
+### 2026-12-10: refill window 18 days, new photos and reviews
+
+Requested by Lana on 2026-12-08.
+
+- **Refills, Walnut Creek:** the 14-day and 21-day windows replaced by one "Up to 18 days" window: Classic $90, 2D $100, 3D $110, Mega Volume $130, at least 40% of extensions remaining. After 18 days a new full set is required; refills of another artist's work may need extra time or a full set. The 7-day window is unchanged. The refill FAQ answer was updated to match.
+  - The old note "Refills are only done after a full set with me" was removed, because the new price list allows refills of another artist's work.
+  - San Francisco refills (1 and 2 weeks) were not part of the request and are unchanged.
+- **Gallery:** 7 new photos (`photo-24` to `photo-30`), placed first: 5 lash extension sets, 1 brow lamination, 1 lash lift before/after collage.
+- **Before/after slider:** 2 new pairs, cut from side-by-side photos: lash extensions (`photo-31`/`32`) and lash lift (`photo-33`/`34`).
+- **Reviews:** 7 new reviews added on top (4 from Google: Erica H., Yuliana M., Adriana Q., Alexeevna; 3 from review cards: Madison V., Laura G., a lash lift client). The older 8 now sit behind "Show all 15 reviews".
+- All new photos had their EXIF metadata removed.
+- **Outside the repo:** Square Appointments still needs the same refill change (done by hand).
+
+### 2026-10-02: Google review button, favicon, structured data
+
+- "Leave a Google review" button next to the reviews.
+- JSON-LD business name aligned with the Google Business Profile ("Lana Lash Studio"), `WebSite` schema added, `<title>` aligned with the brand.
+- Favicon set rebuilt (`.ico`, 48, 96, 192 px).
+
+### 2026-10-01: SEO, 404, analytics
+
+- Open Graph banner (`images/og-cover.jpg`), 404 page, web manifest and icons.
+- San Francisco offers lash extensions, refills, sugaring and waxing (Lana does sugaring/waxing there herself); lamination and brows are Walnut Creek only.
+- Vercel Web Analytics and Speed Insights.
+
+### 2026-09-29: launch
+
+- First version of the single-page site: hero, about, services, gallery with lightbox, before/after slider, prices per studio, reviews, booking (Square + SMS/WhatsApp message builder), FAQ.
+- "European-trained" positioning (Ukraine, Switzerland, Bay Area), new email, last appointment at 5 pm.
+- README, `docs/CONTENT.md` and a proprietary LICENSE.
