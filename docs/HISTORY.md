@@ -29,6 +29,17 @@ The site is static, but several facts on it are also stored in outside services.
 
 ## Change log
 
+### 2026-12-10: SEO step 2, service pages (branch `seo-service-pages`)
+
+- New pages `/lash-extensions-walnut-creek` (full sets + fills) and `/lash-lift-walnut-creek` (lift, tint, brow add-ons), each with its own title, description, canonical URL, `Service` + `BreadcrumbList` JSON-LD, photos, before/after slider, reviews, FAQ and a Walnut Creek booking block. Added to `sitemap.xml`; linked from the home page Services section and from the footer of every page.
+- Styles moved from `index.html` into `styles.css` and the script into `site.js`, so all pages share them. `site.js` now checks that each section exists before using it. The home page was compared pixel by pixel before and after the move: no visual change.
+- Before/after pairs moved from the script into the `data-ba` attribute, so each page has its own pairs. The "Show all … reviews" label now lives only in the HTML.
+- Texts were written from facts already on the site. **To confirm with Lana before going live:**
+  1. A lash lift lasts "usually about 6 to 8 weeks".
+  2. Before an extension appointment: "No mascara or eye makeup".
+  3. The short descriptions of each set (Classic, Hybrid, 2D, 3D, Mega volume, Express).
+  4. A lash lift and brow lamination can be done in one visit.
+
 ### 2026-12-10: SEO step 1 on the home page
 
 Based on Search Console (last 3 months: 46 clicks, 758 impressions, average position 11.6). Almost all clicks came from the brand name. Service queries got impressions but no clicks: "near me" queries at positions 13–15, "lash lift walnut creek" at 23.9, "eyelash extensions walnut creek" at 26.5. The site never used the word "fill", although "lash fill near me" and "eyelash fill near me" were among the top queries.

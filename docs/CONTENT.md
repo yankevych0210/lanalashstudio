@@ -1,8 +1,16 @@
 # Updating content
 
-All content is in `index.html`. The easiest way to find each piece is to search the file for the marker listed below (Cmd+F / Ctrl+F).
+The site has three pages, each a plain HTML file. Styles are shared in `styles.css` and behaviour in `site.js`.
 
-Several facts, such as the phone number and hours, appear in more than one place. Each section below lists every place that has to change together.
+| Page | File | What it covers |
+|---|---|---|
+| Home | `index.html` | Everything: all services, both studios, all prices, booking |
+| Lash extensions | `lash-extensions-walnut-creek.html` | Full sets and fills in Walnut Creek |
+| Lash lift | `lash-lift-walnut-creek.html` | Lash lift, tint and brow add-ons in Walnut Creek |
+
+The easiest way to find each piece is to search the files for the marker listed below (Cmd+F / Ctrl+F; in VS Code, Cmd+Shift+F searches all files at once).
+
+Several facts, such as prices, the phone number and hours, appear in more than one place and on more than one page. Each section below lists every place that has to change together. **When in doubt, search the whole project for the old value** (for example `$140` or `6289460049`) and change every hit.
 
 ---
 
@@ -36,7 +44,17 @@ To add a short description under the name, put it in `<small>` inside the name:
 <span class="n">Express extension<small>About 60% of lashes, a quick natural look</small></span>
 ```
 
-**Also update:** the "from $…" starting prices in the **Services** section (search `class="from"`). They should match the cheapest option at either studio.
+**Also update:**
+
+- the "from $…" starting prices in the **Services** section (search `class="from"`). They should match the cheapest option at either studio.
+- the **service pages**, for Walnut Creek prices:
+
+| Price | Also on | Where on that page |
+|---|---|---|
+| Full sets, bottom lashes, removal | `lash-extensions-walnut-creek.html` | `class="style-card"` blocks and the rows under them; hero chips ("Full sets from $110") |
+| Fills (both windows) | `lash-extensions-walnut-creek.html` | `id="fills"` section; hero chip "Fills from $60" |
+| Lash lift, tint, lift + tint, brow lamination, brow shape + tint | `lash-lift-walnut-creek.html` | `id="prices"` section, hero chips, the "Lash lift or extensions?" cards and the tint FAQ answer |
+| Any of the above | both service pages | `"offers"` in the JSON-LD `<script>` in `<head>`; the meta, Open Graph and Twitter descriptions on the lash lift page mention its prices |
 
 ### Refills (Walnut Creek)
 
@@ -44,7 +62,7 @@ Walnut Creek refills have two time windows, each in its own block: `class="refil
 
 Current terms (from Lana's price list, December 2026): up to 7 days needs at least 70% of extensions remaining; up to 18 days needs at least 40%. After 18 days a new full set is required, and refills of another artist's work may need extra time or a full set.
 
-**Also update:** the refill FAQ answer ("How often should I book a refill?") and the booking service in **Square Appointments**, which is managed separately from the site. Lana updates Square herself (the developer has no access), so tell her what to change there.
+**Also update:** the fill FAQ answer ("How often should I book a lash fill?"), the `id="fills"` section, the "How long do lash extensions last?" FAQ and the appointment steps on `lash-extensions-walnut-creek.html`, and the booking service in **Square Appointments**, which is managed separately from the site. Lana updates Square herself (the developer has no access), so tell her what to change there.
 
 ### Refills (San Francisco)
 
@@ -54,7 +72,7 @@ San Francisco refills are grouped as "Up to 1 week" and "Up to 2 weeks" (`class=
 
 ## Working hours and days
 
-Hours appear in **five** places:
+Hours appear in **five** places on the home page, plus the Walnut Creek hours on each service page (the `class="days"` paragraph in the "Book … in Walnut Creek" section, and "Mon, Wed, Fri" in the hero chips of the lash extensions page):
 
 1. **Booking step 2:** the `data-days="…"` attribute on each studio button (search `data-group="location"`)
 2. **Booking hint:** the default text of `id="daysHint"`, which should match the Walnut Creek `data-days`
@@ -68,9 +86,9 @@ On the page itself, write times in US format, for example `9 am–7 pm`.
 
 ## Phone number
 
-Displayed as `+1 (628) 946-0049` and linked as `tel:+16289460049`. Search for `6289460049` to find every place: header menu, booking section, contact card, footer, mobile call button and JSON-LD.
+Displayed as `+1 (628) 946-0049` and linked as `tel:+16289460049`. Search the whole project for `6289460049` to find every place: header menu, booking section, contact card, footer, mobile call button and JSON-LD, on all three pages.
 
-Also update the `phone='…'` variable near the end of the `<script>`. It builds the SMS and WhatsApp links, and it holds digits only, with no `+`.
+Also update the `phone='…'` variable in `site.js` (the "booking message" block). It builds the SMS and WhatsApp links, and it holds digits only, with no `+`.
 
 ---
 
@@ -83,11 +101,12 @@ Each studio has its own Square booking URL.
 | Walnut Creek | `LARVSCFZRRH7C` |
 | San Francisco | `qwq980o9ct9uzz` |
 
-Each URL appears in three places:
+Search the whole project for the code. Each URL appears in:
 
-1. The "Where would you like to book?" popup (`id="bm"`)
-2. The `id="bookOnline"` button (Walnut Creek only; it is the default)
-3. The `URLS` object in the `<script>`
+1. The "Where would you like to book?" popup (`id="bm"`), on all three pages
+2. The `id="bookOnline"` button on the home page (Walnut Creek only; it is the default)
+3. The `URLS` object in `site.js`
+4. The "Book online" buttons on the service pages (Walnut Creek only)
 
 ---
 
@@ -97,6 +116,7 @@ Each address appears in two places:
 
 1. **Contact card:** the visible text and the "Get directions" Google Maps link. The link's `query=` is the URL-encoded address.
 2. **JSON-LD:** `streetAddress`, `addressLocality` and `postalCode` in `<head>`
+3. **Service pages** (Walnut Creek only): the contact card at the bottom, the `provider` address in the JSON-LD, and the San Francisco FAQ answer on the lash extensions page
 
 ---
 
@@ -109,7 +129,7 @@ Each address appears in two places:
 
 ## Gallery photos (Recent work)
 
-Search for `id="grid"`. Each photo is one tile:
+Search for `id="grid"` on the home page. The service pages have their own smaller galleries (search `class="grid"`), with only that service's photos. Each photo is one tile:
 
 ```html
 <button class="tile" data-cat="ext" data-cap="Lash extensions">
@@ -120,7 +140,7 @@ Search for `id="grid"`. Each photo is one tile:
 
 | Field | Purpose |
 |---|---|
-| `data-cat` | Filter category: `ext` (Extensions), `lam` (Lamination), or both separated by a space (`ext lam`) |
+| `data-cat` | Home page filter category: `ext` (Extensions), `lam` (Lamination), or both separated by a space (`ext lam`). Service pages have no filter, so the value there doesn't matter. |
 | `data-cap` and `<figcaption>` | Caption; keep them the same |
 | `width` / `height` | The photo's real pixel size, which prevents the page from jumping while it loads |
 | `alt` | Short description for screen readers and search engines |
@@ -129,13 +149,13 @@ Search for `id="grid"`. Each photo is one tile:
 
 ## Before / after slider
 
-Search for `var BA=` in the `<script>`. Each entry is one client:
+Each page with a slider lists its pairs in the `data-ba` attribute of `id="ba"` (search `data-ba=`). It is a JSON list; each entry is one client:
 
-```js
-{"b": "images/photo-16.jpg", "a": "images/photo-17.jpg", "c": "Lash lift"}
+```json
+{"b":"images/photo-16.jpg","a":"images/photo-17.jpg","c":"Lash lift"}
 ```
 
-`b` is the before photo, `a` is the after photo, and `c` is the caption. Both photos of a pair need the same framing and aspect ratio.
+`b` is the before photo, `a` is the after photo, and `c` is the caption. Both photos of a pair need the same framing and aspect ratio. The attribute is wrapped in single quotes, so don't use `'` inside captions.
 
 The numbered buttons under the slider (`id="baTabs"`) need one button per entry, with `data-i` counting from 0.
 
@@ -148,7 +168,9 @@ Search for `id="qrail"`.
 - The first four `<blockquote class="q">` are always visible. Newest reviews go first.
 - Reviews with `class="q more-q"` stay hidden until the visitor taps **Show all**. When adding new reviews on top, add `more-q` to the ones they push out of the first four.
 
-If the total number of reviews changes, update the text "Show all 15 reviews" in **two** places: the button (`id="showAll"`) and the same text in the `<script>`.
+If the total number of reviews changes, update the text "Show all 15 reviews" on the button (`id="showAll"`). The script reuses whatever the button says.
+
+The service pages show a few reviews about that service only (search `class="q-rail"`), with no "Show all" button. Add a new review there too if it's about that service.
 
 Each review is a short verbatim excerpt (one to three sentences) of the client's own words. Conventions:
 
@@ -175,8 +197,20 @@ Clients' photos and reviews come from Svetlana (she sends them via Telegram/What
 
 ---
 
+## Service pages
+
+`lash-extensions-walnut-creek.html` and `lash-lift-walnut-creek.html` target searches like "lash lift walnut creek" and "lash fill near me" (see [HISTORY.md](HISTORY.md)). They are served without `.html`, for example `/lash-lift-walnut-creek` (`cleanUrls` in `vercel.json`).
+
+Each page has, in `<head>`, its own `<title>`, meta description, canonical URL, Open Graph/Twitter tags and two JSON-LD blocks: `Service` (with prices in `offers`) and `BreadcrumbList`. Keep the URL in `canonical`, `og:url`, the JSON-LD and `sitemap.xml` the same.
+
+The header, menu, footer, booking popup and photo viewer are copied into every page. If you change them on one page (for example add a menu item), change them on all three.
+
+To add another service page (for example brow lamination), copy the closest existing page, then change: the file name, everything in `<head>`, the content of `<main>`, and the footer `class="page-links"` on **all** pages. Add the page to `sitemap.xml`, and link to it from the matching service on the home page (`class="more-link"` in the Services section).
+
+---
+
 ## After any change
 
 1. Check the page locally at phone width and desktop width. See "Running locally" in the [README](../README.md).
-2. Update `<lastmod>` in `sitemap.xml` to today's date.
+2. Update `<lastmod>` in `sitemap.xml` to today's date, for each page you changed.
 3. Commit and push to `main`. Vercel deploys automatically within about a minute.

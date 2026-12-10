@@ -6,7 +6,9 @@ Marketing website for **Lana Studio** — lash extensions, lash and brow laminat
 
 ## Overview
 
-A single-page static site with no build step and no dependencies. Everything — markup, styles and scripts — lives in `index.html`; photos live in `images/`.
+A static site with no build step and no dependencies: plain HTML pages, one shared stylesheet (`styles.css`) and one shared script (`site.js`). Photos live in `images/`.
+
+**Pages:** the home page (`index.html`) plus service pages for search: `/lash-extensions-walnut-creek` and `/lash-lift-walnut-creek`.
 
 **Sections:** hero, about, services, recent work (filterable gallery with lightbox), before/after slider, prices (per studio and category), reviews, booking, FAQ.
 
@@ -16,7 +18,11 @@ A single-page static site with no build step and no dependencies. Everything —
 
 ```
 .
-├── index.html            # the whole site: HTML, CSS (<style>) and JS (<script>)
+├── index.html            # home page: all services, prices, reviews, booking
+├── lash-extensions-walnut-creek.html   # service page: lash extensions + fills
+├── lash-lift-walnut-creek.html         # service page: lash lift + tint
+├── styles.css            # styles shared by all pages
+├── site.js               # menu, booking popup, gallery, slider, price tabs, booking message
 ├── 404.html              # "page not found" page (served by Vercel automatically)
 ├── images/
 │   ├── og-cover.jpg      # social sharing preview (1200×630)
@@ -47,7 +53,7 @@ npx serve .
 
 Then open http://localhost:8000.
 
-Opening `index.html` directly from disk also works, except for the root-relative favicon paths.
+Pages use root-relative paths (`/styles.css`, `/site.js`), so open them through a server, not directly from disk. Locally the service pages open with `.html` (`/lash-lift-walnut-creek.html`); on Vercel without it.
 
 ## Deployment
 
