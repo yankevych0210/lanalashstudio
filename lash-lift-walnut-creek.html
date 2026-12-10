@@ -47,7 +47,19 @@
    "addressRegion": "CA",
    "postalCode": "94598",
    "addressCountry": "US"
-  }
+  },
+  "openingHoursSpecification": [
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Wednesday",
+     "Friday"
+    ],
+    "opens": "09:00",
+    "closes": "19:00"
+   }
+  ]
  },
  "areaServed": {
   "@type": "City",
@@ -76,7 +88,24 @@
 }
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lanalashstudio.com/"}, {"@type": "ListItem", "position": 2, "name": "Lash lift in Walnut Creek", "item": "https://lanalashstudio.com/lash-lift-walnut-creek"}]}
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://lanalashstudio.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lash lift in Walnut Creek",
+   "item": "https://lanalashstudio.com/lash-lift-walnut-creek"
+  }
+ ]
+}
 </script>
 <meta name="color-scheme" content="light only">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,7 +144,7 @@
 </div>
 
 <main>
-  <section class="page-hero" aria-labelledby="page-h">
+  <section class="page-hero has-img" aria-labelledby="page-h">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Lash lift in Walnut Creek</li></ol></nav>
       <h1 id="page-h">Lash lift in Walnut Creek</h1>
@@ -151,7 +180,7 @@
       <div>
         <div class="rgroup" style="margin-top:0"><h3>LASHES</h3><div class="prow"><span class="n">Lash lift</span><span class="d"></span><span class="p">$110</span></div><div class="prow"><span class="n">Lash tint</span><span class="d"></span><span class="p">$40</span></div><div class="prow"><span class="n">Lash lift + tint</span><span class="d"></span><span class="p">$130</span></div></div>
         <div class="rgroup"><h3>PAIR IT WITH BROWS</h3><div class="prow"><span class="n">Brow lamination</span><span class="d"></span><span class="p">$100</span></div><div class="prow"><span class="n">Brow shape + tint</span><span class="d"></span><span class="p">$80</span></div></div>
-        <p class="price-note">More brow options on the <a class="more-link" href="/#prices">price list</a>.</p>
+        <p class="price-note">All brow options on the <a class="more-link" href="/brow-lamination-walnut-creek">brow lamination page</a>.</p>
       </div>
     </div>
   </section>
@@ -209,8 +238,8 @@
       <p class="lead" data-reveal>About lash lift and tint.</p>
       <div class="svc-list" data-acc><div class="svc"><button aria-expanded="false"><span class="name">How long does a lash lift last?</span><span class="plus" aria-hidden="true"></span></button><div class="body"><div><div class="inner"><p>The curl stays until your lashes naturally grow out and are replaced by new ones, usually about 6 to 8 weeks.</p></div></div></div></div>
         <div class="svc"><button aria-expanded="false"><span class="name">Lash lift or lash tint: what is the difference?</span><span class="plus" aria-hidden="true"></span></button><div class="body"><div><div class="inner"><p>A lift curls your lashes; a tint darkens them. Together ($130) they give the most defined look, like curled lashes with mascara.</p></div></div></div></div>
-        <div class="svc"><button aria-expanded="false"><span class="name">Can I combine a lash lift with brow lamination?</span><span class="plus" aria-hidden="true"></span></button><div class="body"><div><div class="inner"><p>Yes, both are done in Walnut Creek and pair well in one visit. See <a class="more-link" href="/#prices">brow prices</a>.</p></div></div></div></div>
-        <div class="svc"><button aria-expanded="false"><span class="name">Do you do lash lifts in San Francisco?</span><span class="plus" aria-hidden="true"></span></button><div class="body"><div><div class="inner"><p>No. In San Francisco I do lash extensions, fills, sugaring and waxing. Lash lift, lamination and brows are Walnut Creek only.</p></div></div></div></div>
+        <div class="svc"><button aria-expanded="false"><span class="name">Can I combine a lash lift with brow lamination?</span><span class="plus" aria-hidden="true"></span></button><div class="body"><div><div class="inner"><p>Yes, both are done in Walnut Creek and pair well in one visit. See <a class="more-link" href="/brow-lamination-walnut-creek">brow lamination</a>.</p></div></div></div></div>
+        <div class="svc"><button aria-expanded="false"><span class="name">Do you do lash lifts in San Francisco?</span><span class="plus" aria-hidden="true"></span></button><div class="body"><div><div class="inner"><p>No. In San Francisco I do <a class="more-link" href="/lash-extensions-san-francisco">lash extensions, fills, sugaring and waxing</a>. Lash lift, lamination and brows are Walnut Creek only.</p></div></div></div></div>
         <div class="svc"><button aria-expanded="false"><span class="name">Do I need a deposit?</span><span class="plus" aria-hidden="true"></span></button><div class="body"><div><div class="inner"><p>No. You only add a card when booking to hold your appointment. Please cancel or reschedule at least 24 hours ahead: late cancellations and no-shows may be charged the full service price.</p></div></div></div></div></div>
     </div>
   </section>
@@ -237,7 +266,7 @@
 
 <footer class="foot">
   <div class="word" data-reveal><img src="/images/photo-15.jpg" width="1100" height="683" loading="lazy" alt="Lana Studio: lamination, sugaring, lashes"></div>
-  <nav class="page-links" aria-label="Services in Walnut Creek"><a href="/lash-extensions-walnut-creek">Lash extensions in Walnut Creek</a><a href="/lash-lift-walnut-creek">Lash lift in Walnut Creek</a></nav>
+  <nav class="page-links" aria-label="Services"><a href="/lash-extensions-walnut-creek">Lash extensions in Walnut Creek</a><a href="/lash-lift-walnut-creek">Lash lift in Walnut Creek</a><a href="/brow-lamination-walnut-creek">Brow lamination in Walnut Creek</a><a href="/sugaring-waxing-walnut-creek">Sugaring &amp; waxing in Walnut Creek</a><a href="/lash-extensions-san-francisco">Lashes &amp; sugaring in San Francisco</a></nav>
   <div class="wrap row">
     <a href="tel:+16289460049">+1 (628) 946-0049</a>
     <a href="https://www.instagram.com/lana_lash_studio_/" target="_blank" rel="noopener">@lana_lash_studio_</a>

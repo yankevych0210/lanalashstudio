@@ -8,7 +8,7 @@ Marketing website for **Lana Studio** — lash extensions, lash and brow laminat
 
 A static site with no build step and no dependencies: plain HTML pages, one shared stylesheet (`styles.css`) and one shared script (`site.js`). Photos live in `images/`.
 
-**Pages:** the home page (`index.html`) plus service pages for search: `/lash-extensions-walnut-creek` and `/lash-lift-walnut-creek`.
+**Pages:** the home page (`index.html`) plus service pages for search: `/lash-extensions-walnut-creek`, `/lash-lift-walnut-creek`, `/brow-lamination-walnut-creek`, `/sugaring-waxing-walnut-creek` and `/lash-extensions-san-francisco`.
 
 **Sections:** hero, about, services, recent work (filterable gallery with lightbox), before/after slider, prices (per studio and category), reviews, booking, FAQ.
 
@@ -21,6 +21,9 @@ A static site with no build step and no dependencies: plain HTML pages, one shar
 ├── index.html            # home page: all services, prices, reviews, booking
 ├── lash-extensions-walnut-creek.html   # service page: lash extensions + fills
 ├── lash-lift-walnut-creek.html         # service page: lash lift + tint
+├── brow-lamination-walnut-creek.html   # service page: brow lamination, shape, tint
+├── sugaring-waxing-walnut-creek.html   # service page: sugaring and waxing
+├── lash-extensions-san-francisco.html  # San Francisco: lashes, fills, sugaring, SF prices
 ├── styles.css            # styles shared by all pages
 ├── site.js               # menu, booking popup, gallery, slider, price tabs, booking message
 ├── 404.html              # "page not found" page (served by Vercel automatically)

@@ -1,12 +1,15 @@
 # Updating content
 
-The site has three pages, each a plain HTML file. Styles are shared in `styles.css` and behaviour in `site.js`.
+The site has six pages, each a plain HTML file. Styles are shared in `styles.css` and behaviour in `site.js`.
 
 | Page | File | What it covers |
 |---|---|---|
 | Home | `index.html` | Everything: all services, both studios, all prices, booking |
 | Lash extensions | `lash-extensions-walnut-creek.html` | Full sets and fills in Walnut Creek |
 | Lash lift | `lash-lift-walnut-creek.html` | Lash lift, tint and brow add-ons in Walnut Creek |
+| Brow lamination | `brow-lamination-walnut-creek.html` | Brow lamination, shape and tint (plus lash lift add-on) in Walnut Creek |
+| Sugaring & waxing | `sugaring-waxing-walnut-creek.html` | All hair removal prices in Walnut Creek |
+| San Francisco | `lash-extensions-san-francisco.html` | Everything done in San Francisco: lash extensions, fills, sugaring and waxing, SF prices, hours and address |
 
 The easiest way to find each piece is to search the files for the marker listed below (Cmd+F / Ctrl+F; in VS Code, Cmd+Shift+F searches all files at once).
 
@@ -47,14 +50,17 @@ To add a short description under the name, put it in `<small>` inside the name:
 **Also update:**
 
 - the "from $…" starting prices in the **Services** section (search `class="from"`). They should match the cheapest option at either studio.
-- the **service pages**, for Walnut Creek prices:
+- the **service pages**:
 
 | Price | Also on | Where on that page |
 |---|---|---|
 | Full sets, bottom lashes, removal | `lash-extensions-walnut-creek.html` | `class="style-card"` blocks and the rows under them; hero chips ("Full sets from $110") |
 | Fills (both windows) | `lash-extensions-walnut-creek.html` | `id="fills"` section; hero chip "Fills from $60" |
 | Lash lift, tint, lift + tint, brow lamination, brow shape + tint | `lash-lift-walnut-creek.html` | `id="prices"` section, hero chips, the "Lash lift or extensions?" cards and the tint FAQ answer |
-| Any of the above | both service pages | `"offers"` in the JSON-LD `<script>` in `<head>`; the meta, Open Graph and Twitter descriptions on the lash lift page mention its prices |
+| All brow prices, lash lift, lift + tint | `brow-lamination-walnut-creek.html` | `id="prices"` section; hero chips ("Lamination $100", "Shape from $40") |
+| Sugaring & waxing (Walnut Creek) | `sugaring-waxing-walnut-creek.html` | `id="prices"` section; hero chips; the Brazilian FAQ answer |
+| **All San Francisco prices** (full sets, fills, sugaring) | `lash-extensions-san-francisco.html` | the three price sections; hero chips ("Full sets from $130", "Fills from $60") |
+| Any of the above | every service page | `"offers"` in the JSON-LD `<script>` in `<head>`; the meta, Open Graph and Twitter descriptions on the lash lift, brow and sugaring pages mention prices |
 
 ### Refills (Walnut Creek)
 
@@ -66,13 +72,13 @@ Current terms (from Lana's price list, December 2026): up to 7 days needs at lea
 
 ### Refills (San Francisco)
 
-San Francisco refills are grouped as "Up to 1 week" and "Up to 2 weeks" (`class="rgroup"` blocks inside `data-studio="sf"`).
+San Francisco refills are grouped as "Up to 1 week" and "Up to 2 weeks" (`class="rgroup"` blocks inside `data-studio="sf"`). They are also on `lash-extensions-san-francisco.html` (`id="fills"` section and the fill FAQ answer).
 
 ---
 
 ## Working hours and days
 
-Hours appear in **five** places on the home page, plus the Walnut Creek hours on each service page (the `class="days"` paragraph in the "Book … in Walnut Creek" section, and "Mon, Wed, Fri" in the hero chips of the lash extensions page):
+Hours appear in **five** places on the home page, plus on each service page: the `class="days"` paragraph in the "Book … in …" section, `openingHoursSpecification` in its JSON-LD, and "Mon, Wed, Fri" in the hero chips of the lash extensions page. The San Francisco page has San Francisco hours (hero lead and chip "Tue, Thu", first FAQ answer):
 
 1. **Booking step 2:** the `data-days="…"` attribute on each studio button (search `data-group="location"`)
 2. **Booking hint:** the default text of `id="daysHint"`, which should match the Walnut Creek `data-days`
@@ -86,7 +92,7 @@ On the page itself, write times in US format, for example `9 am–7 pm`.
 
 ## Phone number
 
-Displayed as `+1 (628) 946-0049` and linked as `tel:+16289460049`. Search the whole project for `6289460049` to find every place: header menu, booking section, contact card, footer, mobile call button and JSON-LD, on all three pages.
+Displayed as `+1 (628) 946-0049` and linked as `tel:+16289460049`. Search the whole project for `6289460049` to find every place: header menu, booking section, contact card, footer, mobile call button and JSON-LD, on all pages.
 
 Also update the `phone='…'` variable in `site.js` (the "booking message" block). It builds the SMS and WhatsApp links, and it holds digits only, with no `+`.
 
@@ -103,10 +109,10 @@ Each studio has its own Square booking URL.
 
 Search the whole project for the code. Each URL appears in:
 
-1. The "Where would you like to book?" popup (`id="bm"`), on all three pages
+1. The "Where would you like to book?" popup (`id="bm"`), on all pages
 2. The `id="bookOnline"` button on the home page (Walnut Creek only; it is the default)
 3. The `URLS` object in `site.js`
-4. The "Book online" buttons on the service pages (Walnut Creek only)
+4. The "Book online" buttons on the service pages (San Francisco link on `lash-extensions-san-francisco.html`, Walnut Creek on the rest)
 
 ---
 
@@ -116,7 +122,7 @@ Each address appears in two places:
 
 1. **Contact card:** the visible text and the "Get directions" Google Maps link. The link's `query=` is the URL-encoded address.
 2. **JSON-LD:** `streetAddress`, `addressLocality` and `postalCode` in `<head>`
-3. **Service pages** (Walnut Creek only): the contact card at the bottom, the `provider` address in the JSON-LD, and the San Francisco FAQ answer on the lash extensions page
+3. **Service pages:** the contact card at the bottom and the `provider` address in the JSON-LD. The San Francisco address is also in the hero lead and the first FAQ answer of `lash-extensions-san-francisco.html`, and the Walnut Creek lash extensions FAQ mentions "16 Jessie St"
 
 ---
 
@@ -199,13 +205,13 @@ Clients' photos and reviews come from Svetlana (she sends them via Telegram/What
 
 ## Service pages
 
-`lash-extensions-walnut-creek.html` and `lash-lift-walnut-creek.html` target searches like "lash lift walnut creek" and "lash fill near me" (see [HISTORY.md](HISTORY.md)). They are served without `.html`, for example `/lash-lift-walnut-creek` (`cleanUrls` in `vercel.json`).
+The five service pages (listed at the top) target searches like "lash lift walnut creek", "brow lamination walnut creek" or "lash extensions san francisco" (see [HISTORY.md](HISTORY.md)). They are served without `.html`, for example `/lash-lift-walnut-creek` (`cleanUrls` in `vercel.json`).
 
-Each page has, in `<head>`, its own `<title>`, meta description, canonical URL, Open Graph/Twitter tags and two JSON-LD blocks: `Service` (with prices in `offers`) and `BreadcrumbList`. Keep the URL in `canonical`, `og:url`, the JSON-LD and `sitemap.xml` the same.
+Each page has, in `<head>`, its own `<title>`, meta description, canonical URL, Open Graph/Twitter tags and JSON-LD blocks: `Service` (with prices in `offers`; the San Francisco page has two, lashes and hair removal) and `BreadcrumbList`. Keep the URL in `canonical`, `og:url`, the JSON-LD and `sitemap.xml` the same.
 
-The header, menu, footer, booking popup and photo viewer are copied into every page. If you change them on one page (for example add a menu item), change them on all three.
+The header, menu, footer, booking popup and photo viewer are copied into every page. If you change them on one page (for example add a menu item), change them on all pages.
 
-To add another service page (for example brow lamination), copy the closest existing page, then change: the file name, everything in `<head>`, the content of `<main>`, and the footer `class="page-links"` on **all** pages. Add the page to `sitemap.xml`, and link to it from the matching service on the home page (`class="more-link"` in the Services section).
+To add another service page, copy the closest existing page, then change: the file name, everything in `<head>`, the content of `<main>`, and the footer `class="page-links"` on **all** pages. Add the page to `sitemap.xml`, and link to it from the matching service on the home page (`class="more-link"` in the Services section).
 
 ---
 
