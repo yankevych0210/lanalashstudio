@@ -29,6 +29,10 @@ The site is static, but several facts on it are also stored in outside services.
 
 ## Change log
 
+### 2026-12-10: no trailing slash
+
+- `vercel.json`: `"trailingSlash": false`, so `/lash-lift-walnut-creek/` redirects (308) to `/lash-lift-walnut-creek` instead of serving a duplicate page.
+
 ### 2026-12-10: hero photos on service pages
 
 - `/lash-extensions-walnut-creek`: hero and link preview photo changed from `photo-24` to `photo-07` (wispy set on green eyes), at the developer's request.
