@@ -20,7 +20,7 @@ The site is static, but several facts on it are also stored in outside services.
 | Service | What lives there | Who updates it |
 |---|---|---|
 | **Vercel** | Hosting. A push to `main` deploys to production; other branches get preview URLs. Web Analytics and Speed Insights are on. | Automatic on push |
-| **Square Appointments** | Online booking, one booking page per studio, with its own list of services, prices and durations. **Not synced with the site.** | Changed by hand in the Square dashboard |
+| **Square Appointments** | Online booking, one booking page per studio, with its own list of services, prices and durations. **Not synced with the site.** | Lana, in her Square dashboard. The developer has no access: after a price or service change, remind her to update Square. |
 | **Google Business Profile** | Listing "Lana Lash Studio", where the Google reviews come from. The "Leave a Google review" button links to it (`g.page/r/CfRpnafaCUF1EBM/review`). The JSON-LD `name` matches the profile name. | Owner |
 | **Google Search Console** | The site is verified and indexed; `sitemap.xml` is submitted there. | Developer |
 | **Instagram** `@lana_lash_studio_` | Linked from the contact card, the before/after block and the footer. | Owner |
@@ -40,7 +40,10 @@ Requested by Lana on 2026-12-08.
 - **Before/after slider:** 2 new pairs, cut from side-by-side photos: lash extensions (`photo-31`/`32`) and lash lift (`photo-33`/`34`).
 - **Reviews:** 7 new reviews added on top (4 from Google: Erica H., Yuliana M., Adriana Q., Alexeevna; 3 from review cards: Madison V., Laura G., a lash lift client). The older 8 now sit behind "Show all 15 reviews".
 - All new photos had their EXIF metadata removed.
-- **Outside the repo:** Square Appointments still needs the same refill change (done by hand).
+- **Outside the repo:** Lana was told (2026-12-10) to change the refill to 18 days in Square herself.
+- **Open questions** sent to Lana on 2026-12-10, waiting for her answer:
+  1. Should San Francisco refills (up to 1 and 2 weeks) also change?
+  2. Does the rule "refills only after a full set with me" still apply? It was removed from the site because it contradicts the new note about refills of another artist's work; put it back if she keeps the rule.
 
 ### 2026-10-02: Google review button, favicon, structured data
 

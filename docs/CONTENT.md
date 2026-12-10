@@ -44,7 +44,7 @@ Walnut Creek refills have two time windows, each in its own block: `class="refil
 
 Current terms (from Lana's price list, December 2026): up to 7 days needs at least 70% of extensions remaining; up to 18 days needs at least 40%. After 18 days a new full set is required, and refills of another artist's work may need extra time or a full set.
 
-**Also update:** the refill FAQ answer ("How often should I book a refill?") and the booking service in **Square Appointments**, which is managed separately from the site.
+**Also update:** the refill FAQ answer ("How often should I book a refill?") and the booking service in **Square Appointments**, which is managed separately from the site. Lana updates Square herself (the developer has no access), so tell her what to change there.
 
 ### Refills (San Francisco)
 
