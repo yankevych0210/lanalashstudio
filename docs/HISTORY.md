@@ -29,16 +29,12 @@ The site is static, but several facts on it are also stored in outside services.
 
 ## Change log
 
-### 2026-12-10: SEO step 2, service pages (branch `seo-service-pages`)
+### 2026-12-10: SEO step 2, service pages
 
 - New pages `/lash-extensions-walnut-creek` (full sets + fills) and `/lash-lift-walnut-creek` (lift, tint, brow add-ons), each with its own title, description, canonical URL, `Service` + `BreadcrumbList` JSON-LD, photos, before/after slider, reviews, FAQ and a Walnut Creek booking block. Added to `sitemap.xml`; linked from the home page Services section and from the footer of every page.
 - Styles moved from `index.html` into `styles.css` and the script into `site.js`, so all pages share them. `site.js` now checks that each section exists before using it. The home page was compared pixel by pixel before and after the move: no visual change.
 - Before/after pairs moved from the script into the `data-ba` attribute, so each page has its own pairs. The "Show all … reviews" label now lives only in the HTML.
-- Texts were written from facts already on the site. **To confirm with Lana before going live:**
-  1. A lash lift lasts "usually about 6 to 8 weeks".
-  2. Before an extension appointment: "No mascara or eye makeup".
-  3. The short descriptions of each set (Classic, Hybrid, 2D, 3D, Mega volume, Express).
-  4. A lash lift and brow lamination can be done in one visit.
+- Prices, terms, hours, reviews and photos come from the home page. Texts that were new to the site were confirmed by Lana on 2026-12-10: a lash lift lasts about 6–8 weeks; come to extensions without mascara or eye makeup; the descriptions of each set; lash lift and brow lamination in one visit; the set is chosen together at the start and the client lies with eyes closed; don't remove extensions yourself (removal $20); fills of another artist's work are done sometimes, depending on their condition.
 
 ### 2026-12-10: SEO step 1 on the home page
 
