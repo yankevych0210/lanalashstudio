@@ -194,9 +194,10 @@ Do not add review stars or `aggregateRating` to the JSON-LD: Google ignores self
 1. Export it as JPEG with a file size under about 200 KB. Sizes used on the site:
    - Gallery tiles: 860 px wide
    - Wide collages (several before/after panels in one picture): 1200 px wide
+   - Service page hero (the arch photo top right, `class="page-hero-img"`): 3:4, ideally at least 900 px wide so it stays sharp on Retina screens. It is shown on desktop only.
    - Before/after slider pairs: 17:20 aspect ratio (for example 765 × 901). Crop each half of a side-by-side photo separately, with the same framing, and cut off any "Before"/"After" text baked into the photo: the slider adds its own labels.
 2. **Remove metadata (EXIF).** Phone photos can carry the GPS location where they were taken. Re-saving through an image editor that drops metadata, or Pillow (`Image.new` + `paste` + `save`), removes it.
-3. Save it as `images/photo-NN.jpg`, using the next free number (the last one used is `photo-34.jpg`).
+3. Save it as `images/photo-NN.jpg`, using the next free number (the last one used is `photo-35.jpg`).
 4. Get its exact pixel size for the `width` and `height` attributes. On a Mac: `sips -g pixelWidth -g pixelHeight images/photo-NN.jpg`
 
 Clients' photos and reviews come from Svetlana (she sends them via Telegram/WhatsApp, together with the service shown in each photo). Use her service name for the caption; if she didn't name it, use the general one (`Lash extensions`) rather than guessing the style.
@@ -208,6 +209,10 @@ Clients' photos and reviews come from Svetlana (she sends them via Telegram/What
 The five service pages (listed at the top) target searches like "lash lift walnut creek", "brow lamination walnut creek" or "lash extensions san francisco" (see [HISTORY.md](HISTORY.md)). They are served without `.html`, for example `/lash-lift-walnut-creek` (`cleanUrls` in `vercel.json`).
 
 Each page has, in `<head>`, its own `<title>`, meta description, canonical URL, Open Graph/Twitter tags and JSON-LD blocks: `Service` (with prices in `offers`; the San Francisco page has two, lashes and hair removal) and `BreadcrumbList`. Keep the URL in `canonical`, `og:url`, the JSON-LD and `sitemap.xml` the same.
+
+The hero photo is a `<figure class="page-hero-img">` as the last element of the hero, and the hero `<section>` needs the class `has-img` (`class="page-hero has-img"`) for the two-column layout. Without a photo, remove both. To swap it, change the `<img>` there; on the lash extensions, lash lift, brow and San Francisco pages, also change `og:image`, `og:image:alt` and `twitter:image` in `<head>` (they use the same photo for link previews).
+
+The pages are plain HTML: edit them directly (the script that drafted them is not part of the project).
 
 The header, menu, footer, booking popup and photo viewer are copied into every page. If you change them on one page (for example add a menu item), change them on all pages.
 

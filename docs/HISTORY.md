@@ -29,11 +29,18 @@ The site is static, but several facts on it are also stored in outside services.
 
 ## Change log
 
+### 2026-12-10: hero photos on service pages
+
+- `/lash-extensions-walnut-creek`: hero and link preview photo changed from `photo-24` to `photo-07` (wispy set on green eyes), at the developer's request.
+- `/sugaring-waxing-walnut-creek`: had no photo (there are no sugaring photos among the client work). It briefly used Lana's portrait (`photo-02`), then `photo-35.jpg`: sugaring paste on a leg, sent by the developer. The source is only 474×842 px, so it was cropped to 3:4 and not upscaled; it is slightly soft on Retina screens.
+- **Open:** `photo-35` looks like a stock photo. Confirm it may be used (free stock such as Unsplash or Pexels is fine; paid stock needs a license), and replace it with a larger version or Lana's own photo when there is one.
+
 ### 2026-12-10: SEO step 3, three more pages
 
 - New pages `/brow-lamination-walnut-creek`, `/sugaring-waxing-walnut-creek` and `/lash-extensions-san-francisco` (everything done in San Francisco, with San Francisco prices, hours and address; booking goes to the San Francisco Square link). Added to `sitemap.xml`; linked from the Brows and Sugaring items of the home page Services section and from the footer of every page (now 5 links).
-- Existing service pages now link to the new ones (San Francisco prices, all brow options) and carry opening hours in their JSON-LD. The hero photo layout is only used when the page has a photo (`page-hero has-img`). The sugaring page shows `photo-35.jpg` (sugaring paste on a leg), sent by the client owner's side on 2026-12-10; the source is only 474×842 px, so it was cropped to 3:4 and not upscaled. Replace it with a larger version if one turns up.
-- Prices, hours, address and reviews come from the home page; review excerpts are word for word. **Texts new to the site, to be confirmed by Lana:** brow lamination lasts about 4–6 weeks; sugaring paste is sugar, lemon juice and water, removed in the direction of hair growth; hair should be about 1/4 inch long; a Brazilian removes all hair in the bikini area, a bikini line only the edges; many clients pair brows with a lash lift.
+- Existing service pages now link to the new ones (San Francisco prices, all brow options) and carry opening hours in their JSON-LD. The hero photo layout is only used when the page has a photo (`page-hero has-img`).
+- Prices, hours, address and reviews come from the home page; review excerpts are word for word. **Texts new to the site, already live and waiting for Lana's confirmation:** brow lamination lasts about 4–6 weeks; sugaring paste is sugar, lemon juice and water, removed in the direction of hair growth; hair should be about 1/4 inch long; a Brazilian removes all hair in the bikini area, a bikini line only the edges; many clients pair brows with a lash lift.
+- **To do in Search Console:** request indexing for the three new URLs (URL Inspection → Request indexing).
 
 ### 2026-12-10: SEO step 2, service pages
 
