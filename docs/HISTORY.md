@@ -29,6 +29,16 @@ The site is static, but several facts on it are also stored in outside services.
 
 ## Change log
 
+### 2026-12-10: SEO step 1 on the home page
+
+Based on Search Console (last 3 months: 46 clicks, 758 impressions, average position 11.6). Almost all clicks came from the brand name. Service queries got impressions but no clicks: "near me" queries at positions 13–15, "lash lift walnut creek" at 23.9, "eyelash extensions walnut creek" at 26.5. The site never used the word "fill", although "lash fill near me" and "eyelash fill near me" were among the top queries.
+
+- `<title>`: "Lana Lash Studio — Lash Extensions & Lash Lift in Walnut Creek" (was "… Lash Extensions & Sugaring in Walnut Creek & SF").
+- Meta, Open Graph, Twitter and JSON-LD descriptions now start with the services and Walnut Creek, and mention lash fills.
+- `<h1>` starts with a visible line "Lash extensions, lash lift and brows in Walnut Creek"; the "Lashes and brows that look like you, only rested" headline is unchanged.
+- "Refills" → "Fills (refills)" in the price tab, services chip and FAQ; booking option "Refill" → "Lash fill".
+- **Next (step 2):** separate pages for lash extensions + fills and lash lift in Walnut Creek. Re-check positions for these queries in Search Console about a month after each change.
+
 ### 2026-12-10: refill window 18 days, new photos and reviews
 
 Requested by Lana on 2026-12-08.

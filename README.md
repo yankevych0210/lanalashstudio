@@ -74,6 +74,12 @@ After a content change, check it at both phone width and desktop width before pu
 
 Structured data can be checked with Google's [Rich Results Test](https://search.google.com/test/rich-results).
 
+Keyword choices are based on Google Search Console data (December 2026):
+
+- People search for **service + "Walnut Creek"** ("lash lift walnut creek") and **"near me"** ("lash fill near me"). The title, meta description and the first line of the `<h1>` (`class="h1-kicker"`) name the main services and Walnut Creek.
+- Americans call a refill a **"fill"**. The site says "Fills (refills)" / "Lash fill" wherever refills are named.
+- Keep the title, meta description, `og:`/`twitter:` descriptions and the JSON-LD `description` in sync when changing them.
+
 ## Browser support
 
 Current versions of Safari (iOS and macOS), Chrome, Edge and Firefox. The layout is mobile-first and respects `prefers-reduced-motion`.
