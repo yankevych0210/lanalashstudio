@@ -44,7 +44,7 @@ The site is static, but several facts on it are also stored in outside services.
 - New pages `/brow-lamination-walnut-creek`, `/sugaring-waxing-walnut-creek` and `/lash-extensions-san-francisco` (everything done in San Francisco, with San Francisco prices, hours and address; booking goes to the San Francisco Square link). Added to `sitemap.xml`; linked from the Brows and Sugaring items of the home page Services section and from the footer of every page (now 5 links).
 - Existing service pages now link to the new ones (San Francisco prices, all brow options) and carry opening hours in their JSON-LD. The hero photo layout is only used when the page has a photo (`page-hero has-img`).
 - Prices, hours, address and reviews come from the home page; review excerpts are word for word. **Texts new to the site, already live and waiting for Lana's confirmation:** brow lamination lasts about 4–6 weeks; sugaring paste is sugar, lemon juice and water, removed in the direction of hair growth; hair should be about 1/4 inch long; a Brazilian removes all hair in the bikini area, a bikini line only the edges; many clients pair brows with a lash lift.
-- **To do in Search Console:** request indexing for the three new URLs (URL Inspection → Request indexing).
+- **Search Console, 2026-12-10:** sitemap resubmitted (6 pages found, status Success); indexing requested for all 6 URLs. Before the request the five service pages were "Discovered – currently not indexed" or "URL is unknown to Google"; the home page was indexed. Check again in about a week (URL Inspection or Indexing → Pages); don't re-request in the meantime.
 
 ### 2026-12-10: SEO step 2, service pages
 
