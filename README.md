@@ -6,7 +6,7 @@ Marketing website for **Lana Studio** — lash extensions, lash and brow laminat
 
 ## Overview
 
-A static site with no build step and no dependencies: plain HTML pages, one shared stylesheet (`styles.css`) and one shared script (`site.js`). Photos live in `images/`.
+A static site with no build step and no dependencies: plain HTML pages, one shared stylesheet (`styles.css`) and one shared script (`site.js`). Photos live in `images/`, videos in `videos/`.
 
 **Pages:** the home page (`index.html`) plus service pages for search: `/lash-extensions-walnut-creek`, `/lash-lift-walnut-creek`, `/brow-lamination-walnut-creek`, `/sugaring-waxing-walnut-creek` and `/lash-extensions-san-francisco`.
 
@@ -29,7 +29,9 @@ A static site with no build step and no dependencies: plain HTML pages, one shar
 ├── 404.html              # "page not found" page (served by Vercel automatically)
 ├── images/
 │   ├── og-cover.jpg      # social sharing preview (1200×630)
-│   └── photo-XX.jpg      # logo, portrait, gallery and before/after photos
+│   └── photo-XX.jpg      # logo, portrait, gallery and before/after photos, video posters
+├── videos/
+│   └── sugaring-01.mp4   # hero video on the sugaring page (desktop only)
 ├── favicon.ico           # browser tab icon (legacy browsers)
 ├── favicon-32.png        # browser tab icon
 ├── apple-touch-icon.png  # iOS home-screen icon

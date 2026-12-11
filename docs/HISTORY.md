@@ -29,6 +29,17 @@ The site is static, but several facts on it are also stored in outside services.
 
 ## Change log
 
+### 2026-12-11: Lana's answers, refills back to 14 days, sugaring video
+
+Lana answered the message about the new pages on 2026-12-11.
+
+- **Refills, Walnut Creek:** the second window is back to **up to 14 days** (was 18 for one day): same prices (Classic $90, 2D $100, 3D $110, Mega Volume $130) and at least 40% remaining; after 14 days a new full set is required. Lana has already set 14 days in Square herself. Changed on the home page (tabs, block, note, FAQ) and on `/lash-extensions-walnut-creek` (prices, note, steps, FAQ, JSON-LD).
+- **Fills of another artist's work:** Lana doesn't do them, only her own sets. The "may need additional time or a full set" sentence is replaced by "I only do fills on my own sets" everywhere; the FAQ "Can you fill lashes done by another artist?" now answers No and suggests a new full set. This answers open question 2 of the 2026-12-10 refill entry (the rule stays).
+- **San Francisco refills** stay as they are (answers open question 1).
+- **Sugaring hair length:** at least 5 mm (about 1/5 inch), roughly a grain of rice; was "about 1/4 inch".
+- **Sugaring video:** Lana sent a 7.6 s video of herself doing sugaring in the studio (720×1280, H.264, no location data). Saved as `videos/sugaring-01.mp4`; it replaces the stock photo in the hero of `/sugaring-waxing-walnut-creek`, with a still frame `images/photo-36.jpg` as poster. It plays muted and looped on desktop only and not with "reduce motion" (see CONTENT.md, Videos). The stock photo `photo-35.jpg` was deleted. `vercel.json` caches `/videos/` like `/images/`.
+- Not commented by Lana (left as they are): brow lamination lasts 4–6 weeks; sugaring paste ingredients; Brazilian vs bikini line; brows paired with a lash lift.
+
 ### 2026-12-10: no trailing slash
 
 - `vercel.json`: `"trailingSlash": false`, so `/lash-lift-walnut-creek/` redirects (308) to `/lash-lift-walnut-creek` instead of serving a duplicate page.
@@ -37,7 +48,7 @@ The site is static, but several facts on it are also stored in outside services.
 
 - `/lash-extensions-walnut-creek`: hero and link preview photo changed from `photo-24` to `photo-07` (wispy set on green eyes), at the developer's request.
 - `/sugaring-waxing-walnut-creek`: had no photo (there are no sugaring photos among the client work). It briefly used Lana's portrait (`photo-02`), then `photo-35.jpg`: sugaring paste on a leg, sent by the developer. The source is only 474×842 px, so it was cropped to 3:4 and not upscaled; it is slightly soft on Retina screens.
-- **Open:** `photo-35` looks like a stock photo. Confirm it may be used (free stock such as Unsplash or Pexels is fine; paid stock needs a license), and replace it with a larger version or Lana's own photo when there is one.
+- `photo-35` (probably stock) was replaced on 2026-12-11 by Lana's own sugaring video, see above.
 
 ### 2026-12-10: SEO step 3, three more pages
 
@@ -75,7 +86,7 @@ Requested by Lana on 2026-12-08.
 - **Reviews:** 7 new reviews added on top (4 from Google: Erica H., Yuliana M., Adriana Q., Alexeevna; 3 from review cards: Madison V., Laura G., a lash lift client). The older 8 now sit behind "Show all 15 reviews".
 - All new photos had their EXIF metadata removed.
 - **Outside the repo:** Lana was told (2026-12-10) to change the refill to 18 days in Square herself.
-- **Open questions** sent to Lana on 2026-12-10, waiting for her answer:
+- **Open questions** sent to Lana on 2026-12-10, answered on 2026-12-11 (see that entry):
   1. Should San Francisco refills (up to 1 and 2 weeks) also change?
   2. Does the rule "refills only after a full set with me" still apply? It was removed from the site because it contradicts the new note about refills of another artist's work; put it back if she keeps the rule.
 

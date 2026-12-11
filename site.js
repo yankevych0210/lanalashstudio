@@ -131,4 +131,8 @@
     all('.opts').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;all('.opt',g).forEach(function(o){o.setAttribute('aria-pressed',o===b)});sel[g.dataset.group]=b.textContent;if(b.dataset.days)hint.textContent=b.dataset.days;if(g.dataset.group==='location'){var k=b.textContent.indexOf('San')===0?'sf':'wc';var bo=$('bookOnline');bo.href=URLS[k];bo.textContent='Book online in '+b.textContent;var t0=b.getBoundingClientRect().top;setStudio(k);var dt=b.getBoundingClientRect().top-t0;if(dt)window.scrollBy({top:dt,left:0,behavior:'instant'})}update()})});
     $('name').addEventListener('input',update);$('when').addEventListener('input',update);update();
   }
+  /* hero video (service pages): load only where the hero media is shown (desktop), and not for reduced motion */
+  if(matchMedia('(min-width:900px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    all('video[data-src]').forEach(function(v){v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})});
+  }
 })();

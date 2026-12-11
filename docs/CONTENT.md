@@ -64,9 +64,9 @@ To add a short description under the name, put it in `<small>` inside the name:
 
 ### Refills (Walnut Creek)
 
-Walnut Creek refills have two time windows, each in its own block: `class="refill" data-d="7"` and `data-d="18"`. The buttons above them (`id="refillTabs"`) switch between the blocks; each button's `data-d` must match its block's `data-d`.
+Walnut Creek refills have two time windows, each in its own block: `class="refill" data-d="7"` and `data-d="14"`. The buttons above them (`id="refillTabs"`) switch between the blocks; each button's `data-d` must match its block's `data-d`.
 
-Current terms (from Lana's price list, December 2026): up to 7 days needs at least 70% of extensions remaining; up to 18 days needs at least 40%. After 18 days a new full set is required, and refills of another artist's work may need extra time or a full set.
+Current terms (Lana, 2026-12-11): up to 7 days needs at least 70% of extensions remaining; up to 14 days needs at least 40%. After 14 days a new full set is required. Lana only does fills on her own sets, never on another artist's work.
 
 **Also update:** the fill FAQ answer ("How often should I book a lash fill?"), the `id="fills"` section, the "How long do lash extensions last?" FAQ and the appointment steps on `lash-extensions-walnut-creek.html`, and the booking service in **Square Appointments**, which is managed separately from the site. Lana updates Square herself (the developer has no access), so tell her what to change there.
 
@@ -197,8 +197,20 @@ Do not add review stars or `aggregateRating` to the JSON-LD: Google ignores self
    - Service page hero (the arch photo top right, `class="page-hero-img"`): 3:4, ideally at least 900 px wide so it stays sharp on Retina screens. It is shown on desktop only.
    - Before/after slider pairs: 17:20 aspect ratio (for example 765 × 901). Crop each half of a side-by-side photo separately, with the same framing, and cut off any "Before"/"After" text baked into the photo: the slider adds its own labels.
 2. **Remove metadata (EXIF).** Phone photos can carry the GPS location where they were taken. Re-saving through an image editor that drops metadata, or Pillow (`Image.new` + `paste` + `save`), removes it.
-3. Save it as `images/photo-NN.jpg`, using the next free number (the last one used is `photo-35.jpg`).
+3. Save it as `images/photo-NN.jpg`, using the next free number (the last one used is `photo-36.jpg`).
 4. Get its exact pixel size for the `width` and `height` attributes. On a Mac: `sips -g pixelWidth -g pixelHeight images/photo-NN.jpg`
+
+### Videos
+
+Videos live in `videos/` (for example `videos/sugaring-01.mp4`): MP4 with H.264 video (iPhone "Most Compatible" format; HEVC does not play in every browser), short, and ideally under about 5 MB. Check that the file carries no location metadata.
+
+A service page hero can show a video instead of a photo:
+
+```html
+<figure class="page-hero-img"><video data-src="/videos/sugaring-01.mp4" poster="/images/photo-36.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="…"></video></figure>
+```
+
+The video URL goes in `data-src`, not `src`: `site.js` sets `src` and starts playback only on desktop (where the hero media is visible) and only when the visitor has not turned on "reduce motion". Everyone else sees the `poster`, a still frame saved as `images/photo-NN.jpg` at the video's size. Keep `muted` and `playsinline`, or browsers will not autoplay it.
 
 Clients' photos and reviews come from Svetlana (she sends them via Telegram/WhatsApp, together with the service shown in each photo). Use her service name for the caption; if she didn't name it, use the general one (`Lash extensions`) rather than guessing the style.
 
