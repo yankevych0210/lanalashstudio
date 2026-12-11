@@ -204,6 +204,8 @@ Do not add review stars or `aggregateRating` to the JSON-LD: Google ignores self
 
 Videos live in `videos/` (for example `videos/sugaring-01.mp4`): MP4 with H.264 video (iPhone "Most Compatible" format; HEVC does not play in every browser), short, and ideally under about 5 MB. Check that the file carries no location metadata.
 
+Use only Lana's own original files from her phone. Don't use videos downloaded from Instagram or TikTok: they are low resolution (blurry in the hero on Retina screens, which needs about 950 px width), often have captions burned into the picture, and may be someone else's work. If a video she sends looks like that, ask her for the original.
+
 A service page hero can show a video instead of a photo:
 
 ```html

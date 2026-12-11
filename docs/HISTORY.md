@@ -39,6 +39,8 @@ Lana answered the message about the new pages on 2026-12-11.
 - **Sugaring hair length:** at least 5 mm (about 1/5 inch), roughly a grain of rice; was "about 1/4 inch".
 - **Sugaring video:** Lana sent a 7.6 s video of herself doing sugaring in the studio (720×1280, H.264, no location data). Saved as `videos/sugaring-01.mp4`; it replaces the stock photo in the hero of `/sugaring-waxing-walnut-creek`, with a still frame `images/photo-36.jpg` as poster. It plays muted and looped on desktop only and not with "reduce motion" (see CONTENT.md, Videos). The stock photo `photo-35.jpg` was deleted. `vercel.json` caches `/videos/` like `/images/`.
 - Not commented by Lana (left as they are): brow lamination lasts 4–6 weeks; sugaring paste ingredients; Brazilian vs bikini line; brows paired with a lash lift.
+- **Two more sugaring videos** (28 s and 13 s) came the same day and were **not used** and deleted: both looked like reels downloaded from social media (464×848 and 352×640 px, English captions burned in), and the 28 s one, with black gloves, seemed to come from the same source as the stock photo. If they turn out to be Lana's, ask for the originals without captions.
+- **Open:** confirm with Lana that the 14-day fill prices are the same as the former 18-day ones ($90 / $100 / $110 / $130, at least 40% remaining). She is also looking for her own sugaring photos; they would give the sugaring page a picture on mobile, where the hero video is hidden.
 
 ### 2026-12-10: no trailing slash
 
