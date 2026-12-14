@@ -32,6 +32,7 @@ The site is static, but several facts on it are also stored in outside services.
 ### 2026-12-14: blurry before/after pair removed
 
 - At Lana's request, the lash lift pair `photo-20`/`photo-21` (607×676, cut from a blurry video) was removed from the before/after slider on the home page (now 5 pairs) and on `/lash-lift-walnut-creek` (now 2 pairs), and the files were deleted.
+- Lana asked whether she should send more sugaring videos or only photos. Answer: photos first (they show on phones too, the hero video doesn't), plus 1–2 videos, following the rules now in CONTENT.md ("What to ask Lana for"), sent as files so Telegram doesn't compress them. The person who ran her Instagram had suggested agreeing on video requirements in advance.
 
 ### 2026-12-11: Lana's answers, refills back to 14 days, sugaring video
 

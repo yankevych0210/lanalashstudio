@@ -165,6 +165,8 @@ Each page with a slider lists its pairs in the `data-ba` attribute of `id="ba"` 
 
 The numbered buttons under the slider (`id="baTabs"`) need one button per entry, with `data-i` counting from 0.
 
+To remove a pair, delete its entry from `data-ba` and the **last** numbered button (the numbers must stay 1, 2, 3… without gaps). Then search the whole project for the two file names; if no page uses them any more, delete the files from `images/`. Don't cut pairs from blurry video frames: Lana asked to remove one such pair (see HISTORY, 2026-12-14).
+
 ---
 
 ## Reviews
@@ -213,6 +215,15 @@ A service page hero can show a video instead of a photo:
 ```
 
 The video URL goes in `data-src`, not `src`: `site.js` sets `src` and starts playback only on desktop (where the hero media is visible) and only when the visitor has not turned on "reduce motion". Everyone else sees the `poster`, a still frame saved as `images/photo-NN.jpg` at the video's size. Keep `muted` and `playsinline`, or browsers will not autoplay it.
+
+### What to ask Lana for
+
+When asking Lana for new material, give her these rules, so the files don't need fixing later:
+
+- **Send as a file**, not as a normal photo or video: in Telegram, paperclip → File (or Google Drive / AirDrop). Telegram and WhatsApp compress normal photos and videos, and they come out blurry.
+- **Photos:** originals from the phone, daylight, no captions, frames or filters. No intimate areas; clients' faces only with their consent.
+- **Videos:** vertical, 1080p or 4K (iPhone format "Most Compatible"), 6–15 seconds; they play muted in a loop, so no music or voice is needed. Keep the action in the middle of the frame, because the top and bottom get cropped to the 3:4 arch. No captions, stickers, music, watermarks, speed-ups or filters. Steady (tripod), good light, in her studio.
+- Photos come first: the hero video is hidden on phones, photos show everywhere.
 
 Clients' photos and reviews come from Svetlana (she sends them via Telegram/WhatsApp, together with the service shown in each photo). Use her service name for the caption; if she didn't name it, use the general one (`Lash extensions`) rather than guessing the style.
 
