@@ -29,6 +29,10 @@ The site is static, but several facts on it are also stored in outside services.
 
 ## Change log
 
+### 2026-12-14: blurry before/after pair removed
+
+- At Lana's request, the lash lift pair `photo-20`/`photo-21` (607×676, cut from a blurry video) was removed from the before/after slider on the home page (now 5 pairs) and on `/lash-lift-walnut-creek` (now 2 pairs), and the files were deleted.
+
 ### 2026-12-11: Lana's answers, refills back to 14 days, sugaring video
 
 Lana answered the message about the new pages on 2026-12-11.
