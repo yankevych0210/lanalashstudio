@@ -38,6 +38,8 @@ Lana confirmed the 14-day fill prices (same as before: $90 / $100 / $110 / $130)
 - **How the videos were encoded:** no ffmpeg on the machine, and macOS `avconvert` can't set a bitrate. They were played in Chrome (headless, via puppeteer) and recorded from a canvas with `MediaRecorder` as H.264 MP4 at a set bitrate (`video/mp4;codecs=avc1.640028`, no audio). The result is a fragmented MP4 with the index at the start, which plays and loops in browsers.
 - `sugaring-01`'s label no longer says "in her Walnut Creek studio": that video was filmed in a different room (her scrubs have Ukrainian writing), so where it was filmed is unknown. The new videos show the room with the slatted wall.
 - Correction to 2026-12-11: one of the two rejected "reels" (13 s, pink light) shows the same slatted wall as Lana's new videos, so it was probably her own work after all. The rejection still stands for quality (352×640, captions burned in).
+- **Deploy:** Vercel didn't deploy `d1eb1b4` (no deployment and no status on GitHub after 6 minutes, while Vercel reported all systems operational): the push notification was probably lost. An empty commit (`79e4ec0`, "Trigger deploy") started the deployment, and everything above was checked on the live site. See CONTENT.md, "After any change".
+- **Open:** Lana was asked (2026-12-15) to confirm which service each new before/after pair shows: face and green eye = lash extensions, blue and brown eye = lash lift. If any is wrong, move the pair to the other service page and change its caption on the home page.
 
 ### 2026-12-14: blurry before/after pair removed
 
