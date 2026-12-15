@@ -29,6 +29,16 @@ The site is static, but several facts on it are also stored in outside services.
 
 ## Change log
 
+### 2026-12-15: new before/after pairs, sugaring videos
+
+Lana confirmed the 14-day fill prices (same as before: $90 / $100 / $110 / $130) and sent 4 before/after collages and 2 sugaring videos as files.
+
+- **Before/after:** each collage (PNG, 2160×3840, before on top, after below) was split into two photos, center-cropped to 17:20 and saved at 850×1000 without metadata: `photo-37`/`38` and `photo-39`/`40` (lash extensions), `photo-41`/`42` and `photo-43`/`44` (lash lift). Lana didn't name the services; the captions are the developer's reading of the photos (extension sets look fuller and longer, lifts are curled natural lashes) and should be confirmed with her. Added first in the sliders: home page (now 9 pairs; the numbered buttons wrap to two rows on phones), `/lash-extensions-walnut-creek` (5 pairs), `/lash-lift-walnut-creek` (4 pairs).
+- **Videos:** `IMG_1879.MOV` (leg, 1080×1920, 14.7 s, HEVC) became `videos/sugaring-02.mp4`, the new hero video of the sugaring page (720×1280, 3.1 MB, poster `photo-45`). `IMG_1878.MOV` (arm, 720×1280, 11.8 s) became `videos/sugaring-03.mp4` (540×960, 0.9 MB, poster `photo-46`). `sugaring-01.mp4` (Lana at work) was re-encoded to 540×960 (0.55 MB, was 2.9 MB). 03 and 01 are now **clips** under "Sugaring or waxing?", visible on phones too (see CONTENT.md, Videos). Neither source carried location data.
+- **How the videos were encoded:** no ffmpeg on the machine, and macOS `avconvert` can't set a bitrate. They were played in Chrome (headless, via puppeteer) and recorded from a canvas with `MediaRecorder` as H.264 MP4 at a set bitrate (`video/mp4;codecs=avc1.640028`, no audio). The result is a fragmented MP4 with the index at the start, which plays and loops in browsers.
+- `sugaring-01`'s label no longer says "in her Walnut Creek studio": that video was filmed in a different room (her scrubs have Ukrainian writing), so where it was filmed is unknown. The new videos show the room with the slatted wall.
+- Correction to 2026-12-11: one of the two rejected "reels" (13 s, pink light) shows the same slatted wall as Lana's new videos, so it was probably her own work after all. The rejection still stands for quality (352×640, captions burned in).
+
 ### 2026-12-14: blurry before/after pair removed
 
 - At Lana's request, the lash lift pair `photo-20`/`photo-21` (607×676, cut from a blurry video) was removed from the before/after slider on the home page (now 5 pairs) and on `/lash-lift-walnut-creek` (now 2 pairs), and the files were deleted.
@@ -45,7 +55,7 @@ Lana answered the message about the new pages on 2026-12-11.
 - **Sugaring video:** Lana sent a 7.6 s video of herself doing sugaring in the studio (720×1280, H.264, no location data). Saved as `videos/sugaring-01.mp4`; it replaces the stock photo in the hero of `/sugaring-waxing-walnut-creek`, with a still frame `images/photo-36.jpg` as poster. It plays muted and looped on desktop only and not with "reduce motion" (see CONTENT.md, Videos). The stock photo `photo-35.jpg` was deleted. `vercel.json` caches `/videos/` like `/images/`.
 - Not commented by Lana (left as they are): brow lamination lasts 4–6 weeks; sugaring paste ingredients; Brazilian vs bikini line; brows paired with a lash lift.
 - **Two more sugaring videos** (28 s and 13 s) came the same day and were **not used** and deleted: both looked like reels downloaded from social media (464×848 and 352×640 px, English captions burned in), and the 28 s one, with black gloves, seemed to come from the same source as the stock photo. If they turn out to be Lana's, ask for the originals without captions.
-- **Open:** confirm with Lana that the 14-day fill prices are the same as the former 18-day ones ($90 / $100 / $110 / $130, at least 40% remaining). She is also looking for her own sugaring photos; they would give the sugaring page a picture on mobile, where the hero video is hidden.
+- The 14-day fill prices were confirmed by Lana on 2026-12-15 (same as the former 18-day ones). Sugaring photos are no longer urgent: since 2026-12-15 the sugaring page has video clips on phones too.
 
 ### 2026-12-10: no trailing slash
 

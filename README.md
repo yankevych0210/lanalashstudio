@@ -31,7 +31,7 @@ A static site with no build step and no dependencies: plain HTML pages, one shar
 │   ├── og-cover.jpg      # social sharing preview (1200×630)
 │   └── photo-XX.jpg      # logo, portrait, gallery and before/after photos, video posters
 ├── videos/
-│   └── sugaring-01.mp4   # hero video on the sugaring page (desktop only)
+│   └── sugaring-NN.mp4   # sugaring page: 02 is the hero video (desktop only), 01 and 03 the clips
 ├── favicon.ico           # browser tab icon (legacy browsers)
 ├── favicon-32.png        # browser tab icon
 ├── apple-touch-icon.png  # iOS home-screen icon

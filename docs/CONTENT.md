@@ -199,22 +199,24 @@ Do not add review stars or `aggregateRating` to the JSON-LD: Google ignores self
    - Service page hero (the arch photo top right, `class="page-hero-img"`): 3:4, ideally at least 900 px wide so it stays sharp on Retina screens. It is shown on desktop only.
    - Before/after slider pairs: 17:20 aspect ratio (for example 765 × 901). Crop each half of a side-by-side photo separately, with the same framing, and cut off any "Before"/"After" text baked into the photo: the slider adds its own labels.
 2. **Remove metadata (EXIF).** Phone photos can carry the GPS location where they were taken. Re-saving through an image editor that drops metadata, or Pillow (`Image.new` + `paste` + `save`), removes it.
-3. Save it as `images/photo-NN.jpg`, using the next free number (the last one used is `photo-36.jpg`).
+3. Save it as `images/photo-NN.jpg`, using the next free number (the last one used is `photo-46.jpg`).
 4. Get its exact pixel size for the `width` and `height` attributes. On a Mac: `sips -g pixelWidth -g pixelHeight images/photo-NN.jpg`
 
 ### Videos
 
-Videos live in `videos/` (for example `videos/sugaring-01.mp4`): MP4 with H.264 video (iPhone "Most Compatible" format; HEVC does not play in every browser), short, and ideally under about 5 MB. Check that the file carries no location metadata.
+Videos live in `videos/` (`videos/sugaring-01.mp4` and so on): MP4 with **H.264** video, muted, no location metadata. iPhone videos are usually HEVC (`.MOV`), which doesn't play in every browser, and are far too heavy (13–17 MB for 15 seconds), so always re-encode them. Targets: hero video 720×1280 at about 1.8 Mbit/s (about 3 MB for 15 s); clips 540×960 at about 1.2 Mbit/s (about 1 MB). macOS `avconvert` alone is not enough: it has no bitrate setting, so even 540p comes out at 9 MB. See HISTORY (2026-12-15) for how the current files were encoded.
 
 Use only Lana's own original files from her phone. Don't use videos downloaded from Instagram or TikTok: they are low resolution (blurry in the hero on Retina screens, which needs about 950 px width), often have captions burned into the picture, and may be someone else's work. If a video she sends looks like that, ask her for the original.
 
-A service page hero can show a video instead of a photo:
+Videos are used in two places. A service page **hero** can show a video instead of a photo (desktop only):
 
 ```html
 <figure class="page-hero-img"><video data-src="/videos/sugaring-01.mp4" poster="/images/photo-36.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="…"></video></figure>
 ```
 
 The video URL goes in `data-src`, not `src`: `site.js` sets `src` and starts playback only on desktop (where the hero media is visible) and only when the visitor has not turned on "reduce motion". Everyone else sees the `poster`, a still frame saved as `images/photo-NN.jpg` at the video's size. Keep `muted` and `playsinline`, or browsers will not autoplay it.
+
+**Clips** are short videos inside the page, shown on every screen size (on phones too, where the hero is hidden). They sit in a two-column `<div class="clips">` with one `<figure>` per video, written the same way as the hero video (`data-src`, `poster`, `muted loop playsinline preload="none"`). `site.js` downloads and plays each clip only when it scrolls into view and pauses it when it leaves, so a visitor who never scrolls there downloads nothing. With "reduce motion" turned on, clips don't autoplay and show play controls instead. The sugaring page has two clips under "Sugaring or waxing?".
 
 ### What to ask Lana for
 
